@@ -5,10 +5,13 @@ Questo file riassume la chat in cui il gioco è stato costruito. Il proprietario
 ## Cosa è
 Una web app a file unico (`site/index.html`, ~1,7 MB) per giocare a cruciverba in italiano, pensata per iPhone e usata offline (PWA: `sw.js`, `manifest.webmanifest`, icone). Pubblicata su GitHub Pages: https://francesco-bianco.github.io/cruciverba/ (repository `Francesco-Bianco/cruciverba`, ramo `main`, radice). Uso personale.
 
+## Struttura del repository
+Nel repository i file del sito (`site/` nella chat) stanno nella **radice**, perché GitHub Pages pubblica `main` dalla radice. `generator/`, `pipeline/` e `data/` sono sottocartelle; gli script trovano i dati con percorsi relativi (non più `/home/claude/dict/`).
+
 ## Cosa NON fare
 - Non copiare schemi, definizioni o contenuti de "La Settimana Enigmistica" / "Il Mese Enigmistico" o di altri dizionari protetti da copyright (Treccani, Zingarelli ecc.). Si può imitare solo il *modo* di porre le definizioni (stile), scrivendo contenuti propri o da fonti libere.
 - Le definizioni vengono da Wikizionario (it.wiktionary.org), licenza CC BY-SA 4.0: il credito è nel menu dell'app, va mantenuto.
-- L'elenco di ~60.000 parole italiane (`data/parole.txt`) viene da napolux/paroleitaliane su GitHub; la licenza non è stata verificata.
+- L'elenco di ~60.000 parole italiane (`data/parole.txt`) è `60000_parole_italiane.txt` di napolux/paroleitaliane su GitHub, licenza MIT (testo in `data/LICENSE-parole.txt`, crediti in `data/README.md`).
 
 ## Requisiti scelti dall'utente (in ordine di arrivo)
 - Interfaccia come una app di cruciverba iOS: griglia numerata con caselle nere, barra in alto, definizione corrente.

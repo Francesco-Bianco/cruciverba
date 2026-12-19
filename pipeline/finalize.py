@@ -1,5 +1,7 @@
 import json, sys, re
-sys.path.insert(0, '/home/claude/dict')
+import os
+HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, '..', 'data')
+sys.path.insert(0, HERE)
 import build
 from build import lexicon, numbering
 clues = lexicon()

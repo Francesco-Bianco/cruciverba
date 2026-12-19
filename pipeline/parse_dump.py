@@ -1,6 +1,6 @@
-import bz2, json, re, sys, importlib.util
+import bz2, json, re, sys, os, importlib.util
 import xml.etree.ElementTree as ET
-spec = importlib.util.spec_from_file_location("fd", "/home/claude/dict/fetch_defs.py")
+spec = importlib.util.spec_from_file_location("fd", os.path.join(os.path.dirname(os.path.abspath(__file__)), "fetch_defs.py"))
 fd = importlib.util.module_from_spec(spec); spec.loader.exec_module(fd)
 src, out = sys.argv[1], sys.argv[2]
 n = k = 0

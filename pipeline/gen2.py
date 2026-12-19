@@ -1,9 +1,11 @@
 import json, re, sys, time
-sys.path.insert(0, '/home/claude/dict')
+import os
+HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, '..', 'data')
+sys.path.insert(0, HERE)
 from build import *
 lv, count, outf = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-freq = json.load(open('/home/claude/dict/freq.json'))
-base = set(l.strip() for l in open('/home/claude/dict/parole.txt') if l.strip())
+freq = json.load(open(os.path.join(DATA, 'freq.json')))
+base = set(l.strip() for l in open(os.path.join(DATA, 'parole.txt')) if l.strip())
 STOP = set("consonante plurale aggettivo sostantivo suffisso sostantivato latino greco lettera inglese vocale prefisso avverbio verbo singolare femminile maschile participio".split())
 clues = lexicon()
 cand = {w: c for w, c in clues.items() if 4 <= len(w) <= 10 and not re.search(r"[jkwxy]", w)

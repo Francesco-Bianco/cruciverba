@@ -1,4 +1,4 @@
-const GEN=require('./genjs.js');const LEX=require('/home/claude/dict/lex_app3.json');
+const GEN=require('./genjs.js');const LEX=require(require('path').join(__dirname,'../data/lex_app3.json'));
 const [lv,n,cnt,out]=[process.argv[2],+process.argv[3],+process.argv[4],process.argv[5]];
 const res=[];let seed=Number(process.argv[6]||1);
 while(res.length<cnt){
