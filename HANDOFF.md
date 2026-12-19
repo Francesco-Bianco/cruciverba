@@ -44,6 +44,11 @@ Nel repository i file del sito (`site/` nella chat) stanno nella **radice**, per
 - `pipeline/gen2.py` e `finalize.py`: vecchio generatore Python (non più usato dall'app), utile per confronti.
 - Rigenerare `lex_app3.json`: vedi lo script nella cronologia (quote per lunghezza 3:900, 4:2500, 5:4500, 6:7000, 7:9000, 8:10000, 9:10000, 10:9000, 11:7000; scarta parole con j k w x y, definizioni con cifre o < 6 caratteri, parole grammaticali).
 
+## Impostazioni e offline
+- Pagina **Impostazioni** (dal menu ⋯ e in fondo al menu Schemi): tema, stato dell'uso offline, tasto **Aggiorna l'app**, crediti.
+- `sw.js`: cache-first. Il tasto manda `{type:'refresh'}` al service worker, che riscarica tutti i `FILES` dalla rete (`cache:'reload'`) e sostituisce la cache solo se tutti i download riescono; `{type:'status'}` dice se la copia è completa e la versione (`CACHE`). Ultimo aggiornamento in `localStorage` `cw2_upd`.
+- Barra di stato iOS: `apple-mobile-web-app-status-bar-style` = `black-translucent`, il contenuto va sotto la barra (padding `env(safe-area-inset-top)`). Il testo di stato resta bianco, quindi nel tema chiaro c'è una striscia scura `#sbar`. iOS legge questo meta solo quando si aggiunge l'app alla schermata Home.
+
 ## Problemi noti / idee
 - Alcune definizioni di Wikizionario sono generiche o strane (es. "Si usa in frasi interrogative" per NON; "Enzima che…" per sigle tecniche). Aggiungere parole a `BAN` in `build.py` e rigenerare `lex_app3.json`.
 - Il difficile 13×13 ha ancora un po' di regolarità lungo il bordo sinistro.
