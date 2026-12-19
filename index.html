@@ -15,6 +15,7 @@
 @media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg1:#1b1b1b;--bg2:#0e0e0e;--panel:#202020;--ink:#f1f1f1;--muted:#9a9a9a;--cell:#3a3a3a;--cellb:#262626;--word:#6a6a6a;--sel:#f1f1f1;--selink:#111;--black:#050505;--accent:#e6e6e6;--accent2:#aaa;--ok:#ccc;--bad:#fff;--card:#2a2a2a;--key:#3a3a3a;--keyb:#161616;--shadow:0 3px 0 rgba(0,0,0,.4)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html{background-color:var(--bg2)}
 html,body{margin:0;height:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:ui-rounded,'SF Pro Rounded','Nunito','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 #app{display:flex;flex-direction:column;height:100vh;padding-top:env(safe-area-inset-top)}
@@ -742,7 +743,18 @@ function finishGen(lv,n,r){
 }
 
 // viewport (tastiera mobile)
-function vv(){const h=window.visualViewport?window.visualViewport.height:window.innerHeight;$('#app').style.height=h+'px';window.scrollTo(0,0)}
+function vv(){
+  let h=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  // iOS, app nella schermata Home con barra di stato traslucida: la finestra risulta più corta
+  // dell'altezza della barra di stato e in basso resta una fascia bianca. Si usa l'altezza dello schermo.
+  const standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(standalone&&screen.width&&screen.height){
+    const land=window.matchMedia&&matchMedia('(orientation: landscape)').matches;
+    const sh=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);
+    if(sh>h&&sh-h<=80)h=sh;
+  }
+  document.documentElement.style.height=h+'px';document.body.style.height=h+'px';
+  $('#app').style.height=h+'px';window.scrollTo(0,0)}
 if(window.visualViewport){window.visualViewport.addEventListener('resize',()=>{vv();fit()});window.visualViewport.addEventListener('scroll',vv)}
 window.addEventListener('resize',()=>{vv();fit()});
 vv();applyTheme();
