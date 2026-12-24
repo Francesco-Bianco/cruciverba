@@ -745,10 +745,11 @@ function finishGen(lv,n,r){
 // viewport (tastiera mobile)
 function vv(){
   let h=window.visualViewport?window.visualViewport.height:window.innerHeight;
-  // iOS, app nella schermata Home con barra di stato traslucida: la finestra risulta più corta
+  // Solo iOS/iPadOS, app nella schermata Home con barra di stato traslucida: la finestra risulta più corta
   // dell'altezza della barra di stato e in basso resta una fascia bianca. Si usa l'altezza dello schermo.
-  const standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-  if(standalone&&screen.width&&screen.height){
+  // Non su Android: lì lo schermo comprende anche la barra di navigazione e la tastiera verrebbe tagliata.
+  const iosHome=window.navigator.standalone===true;
+  if(iosHome&&screen.width&&screen.height){
     const land=window.matchMedia&&matchMedia('(orientation: landscape)').matches;
     const sh=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);
     if(sh>h&&sh-h<=80)h=sh;

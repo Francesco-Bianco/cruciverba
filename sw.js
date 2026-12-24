@@ -1,4 +1,4 @@
-const CACHE='cruciverba-v3';
+const CACHE='cruciverba-v4';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 // scarica tutti i file dalla rete (non dalla cache HTTP); se uno manca non tocca la copia esistente
 async function download(){

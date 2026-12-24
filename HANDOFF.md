@@ -48,7 +48,7 @@ Nel repository i file del sito (`site/` nella chat) stanno nella **radice**, per
 - Pagina **Impostazioni** (dal menu ⋯ e in fondo al menu Schemi): tema, stato dell'uso offline, tasto **Aggiorna l'app**, crediti.
 - `sw.js`: cache-first. Il tasto manda `{type:'refresh'}` al service worker, che riscarica tutti i `FILES` dalla rete (`cache:'reload'`) e sostituisce la cache solo se tutti i download riescono; `{type:'status'}` dice se la copia è completa e la versione (`CACHE`). Ultimo aggiornamento in `localStorage` `cw2_upd`.
 - Barra di stato iOS: `apple-mobile-web-app-status-bar-style` = `black-translucent`, il contenuto va sotto la barra (padding `env(safe-area-inset-top)`). Il testo di stato resta bianco, quindi nel tema chiaro c'è una striscia scura `#sbar`. iOS legge questo meta solo quando si aggiunge l'app alla schermata Home.
-- Con la barra traslucida iOS dà alla finestra un'altezza più corta della barra di stato e in basso restava una fascia bianca: `vv()` in modalità standalone usa l'altezza dello schermo (`screen.height`) se la differenza è al massimo 80 px.
+- Solo iOS (`navigator.standalone`): con la barra traslucida iOS dà alla finestra un'altezza più corta della barra di stato e in basso restava una fascia bianca: `vv()` in modalità standalone usa l'altezza dello schermo (`screen.height`) se la differenza è al massimo 80 px. Non va applicato su Android: lì `screen.height` comprende la barra di navigazione e la tastiera veniva tagliata.
 
 ## Problemi noti / idee
 - Alcune definizioni di Wikizionario sono generiche o strane (es. "Si usa in frasi interrogative" per NON; "Enzima che…" per sigle tecniche). Aggiungere parole a `BAN` in `build.py` e rigenerare `lex_app3.json`.
